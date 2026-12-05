@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -5,26 +6,48 @@
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Todo App Step 11</title>
+
+    <!-- Website Title -->
+    <title>TaskNest | Smart Online To-Do List</title>
+
+    <!-- SEO Settings -->
+    <meta name="description" content="TaskNest helps you organize your daily tasks, track your progress, and stay productive with a simple and easy online to-do list." />
+
+    <meta name="robots" content="index, follow" />
+
+    <link rel="canonical" href="https://ahmedmahmoud772014-bit.github.io/To-do-List/" />
+
+    <!-- Social Media Preview -->
+    <meta property="og:title" content="TaskNest | Your Tasks. Your Space." />
+    <meta property="og:description" content="Organize your tasks and get things done with TaskNest." />
+    <meta property="og:url" content="https://ahmedmahmoud772014-bit.github.io/To-do-List/" />
+    <meta property="og:type" content="website" />
+
+    <!-- CSS -->
     <link rel="stylesheet" href="styles.css" />
-    <!-- font-awesome -->
-    <!-- if you don't know what this is, just ignore it for now and search for it later -->
-    <!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.14.0/css/all.min.css" /> -->
+
+    <!-- Font Awesome -->
     <script src="https://kit.fontawesome.com/8e7c793750.js" crossorigin="anonymous"></script>
+
 </head>
 
 <body>
+
     <div class="section-center">
+
         <div class="todo-form">
-            <h3> To Do List </h3>
+
+            <h3>TaskNest</h3>
+
             <div class="form-control">
-                <input type="text" name="todo-list" id="todo-input" placeholder="e.g. Go to the market"> </input>
-                <input type="submit" class="add-btn" value="Add"></input>
+                <input type="text" name="todo-list" id="todo-input" placeholder="e.g. Go to the market">
+                <input type="submit" class="add-btn" value="Add">
             </div>
 
         </div>
 
         <div class="controls">
+
             <div class="filters">
                 <span class="active" id="all">All</span>
                 <span id="pending">Pending</span>
@@ -32,16 +55,18 @@
             </div>
 
             <button type="button" class="clear-btn">Clear all Items</button>
+
         </div>
+
         <div class="todo-container">
-            <div class="todo-list ">
-                <!-- the todo list will go here  and this will be the structure of the dynamic list -->
 
+            <div class="todo-list">
 
+                <!-- Todo Item 1 -->
                 <div class="todo-item">
                     <div class="todo-text">
                         <input type="checkbox" name="todo-checkbox" id="todo-checkbox-1" value="checked" />
-                        <label class="todo-title" for="todo-checkbox-1" data-id="date"> todo 1</label>
+                        <label class="todo-title" for="todo-checkbox-1" data-id="date">todo 1</label>
                     </div>
 
                     <div class="btn-container">
@@ -49,40 +74,49 @@
                         <button type="button" class="delete-btn"></button>
                     </div>
                 </div>
+
+                <!-- Todo Item 2 -->
                 <div class="todo-item">
                     <div class="todo-text">
                         <input type="checkbox" name="todo-checkbox" id="todo-checkbox-2" />
-                        <label class="todo-title" for="todo-checkbox-2" data-id="date"> todo 1</label>
+                        <label class="todo-title" for="todo-checkbox-2" data-id="date">todo 1</label>
                     </div>
+
                     <div class="btn-container">
                         <button type="button" class="edit-btn"></button>
                         <button type="button" class="delete-btn"></button>
                     </div>
                 </div>
 
+                <!-- Completed Todo -->
                 <div class="todo-item-done">
                     <div class="todo-text">
                         <input type="checkbox" name="todo-checkbox" id="todo-checkbox-3" />
-                        <label class="todo-title" for="todo-checkbox-3" data-id="date"> todo 1</label>
+                        <label class="todo-title" for="todo-checkbox-3" data-id="date">todo 1</label>
                     </div>
+
                     <div class="btn-container">
                         <button type="button" class="edit-btn"></button>
                         <button type="button" class="delete-btn"></button>
                     </div>
                 </div>
 
-
             </div>
+
             <div class="alert-message">
                 <span class="alert"></span>
             </div>
+
             <div id="counter">
-                <span class="counter-completed"> </span>
-                <span class="counter-left"> </span>
+                <span class="counter-completed"></span>
+                <span class="counter-left"></span>
             </div>
+
         </div>
+
     </div>
-    <!-- comment this out to see and un comment the html code above to see the difference -->
+
+    <!-- JavaScript -->
     <script src="app.js"></script>
 
 </body>
