@@ -3,144 +3,212 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!-- Website Title -->
-    <title>TaskNest | Smart Online To-Do List</title>
+    <title>TaskNest | Your Tasks. Your Space.</title>
 
-    <!-- SEO Settings -->
-    <meta name="description" content="TaskNest helps you organize your daily tasks, track your progress, and stay productive with a simple and easy online to-do list." />
+    <meta name="description" content="TaskNest helps you organize your daily tasks and stay productive.">
+    <meta name="robots" content="index, follow">
 
-    <meta name="robots" content="index, follow" />
+    <link rel="stylesheet" href="styles.css">
 
-    <link rel="canonical" href="https://ahmedmahmoud772014-bit.github.io/To-do-List/" />
-
-    <!-- Social Media Preview -->
-    <meta property="og:title" content="TaskNest | Your Tasks. Your Space." />
-    <meta property="og:description" content="Organize your tasks and get things done with TaskNest." />
-    <meta property="og:url" content="https://ahmedmahmoud772014-bit.github.io/To-do-List/" />
-    <meta property="og:type" content="website" />
-
-    <!-- CSS -->
-    <link rel="stylesheet" href="styles.css" />
-
-    <!-- Font Awesome -->
-    <script src="https://kit.fontawesome.com/8e7c793750.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 </head>
 
 <body>
 
-<div id="auth-section">
-    <h2>Welcome to TaskNest</h2>
-    <p>Your Tasks. Your Space.</p>
+    <!-- SIGN IN AND SIGN UP -->
 
-    <h3>Create Account</h3>
-    <input type="email" id="signup-email" placeholder="Email Address">
-    <input type="password" id="signup-password" placeholder="Password">
-    <button id="signup-btn">Sign Up</button>
+    <div id="auth-section" class="auth-section">
 
-    <hr>
+        <div class="auth-card">
 
-    <h3>Already have an account?</h3>
-    <input type="email" id="signin-email" placeholder="Email Address">
-    <input type="password" id="signin-password" placeholder="Password">
-    <button id="signin-btn">Sign In</button>
+            <div class="brand-icon">✓</div>
 
-    <button id="signout-btn" hidden>Sign Out</button>
+            <h1>TaskNest</h1>
 
-    <p id="auth-message"></p>
-</div>
+            <p class="auth-subtitle">
+                Your Tasks. Your Space.
+            </p>
 
+            <div class="auth-panel">
 
-    <div class="section-center" id="todo-app" hidden></div>
+                <h2>Create Account</h2>
 
-        <div class="todo-form">
+                <input
+                    type="email"
+                    id="signup-email"
+                    placeholder="Email Address"
+                    autocomplete="email"
+                >
 
-            <h3>TaskNest</h3>
+                <input
+                    type="password"
+                    id="signup-password"
+                    placeholder="Password"
+                    autocomplete="new-password"
+                >
 
-            <div class="form-control">
-                <input type="text" name="todo-list" id="todo-input" placeholder="e.g. Go to the market">
-                <input type="submit" class="add-btn" value="Add">
-            </div>
-
-        </div>
-
-        <div class="controls">
-
-            <div class="filters">
-                <span class="active" id="all">All</span>
-                <span id="pending">Pending</span>
-                <span id="completed">Completed</span>
-            </div>
-
-            <button type="button" class="clear-btn">Clear all Items</button>
-
-        </div>
-
-        <div class="todo-container">
-
-            <div class="todo-list">
-
-                <!-- Todo Item 1 -->
-                <div class="todo-item">
-                    <div class="todo-text">
-                        <input type="checkbox" name="todo-checkbox" id="todo-checkbox-1" value="checked" />
-                        <label class="todo-title" for="todo-checkbox-1" data-id="date">todo 1</label>
-                    </div>
-
-                    <div class="btn-container">
-                        <button type="button" class="edit-btn"></button>
-                        <button type="button" class="delete-btn"></button>
-                    </div>
-                </div>
-
-                <!-- Todo Item 2 -->
-                <div class="todo-item">
-                    <div class="todo-text">
-                        <input type="checkbox" name="todo-checkbox" id="todo-checkbox-2" />
-                        <label class="todo-title" for="todo-checkbox-2" data-id="date">todo 1</label>
-                    </div>
-
-                    <div class="btn-container">
-                        <button type="button" class="edit-btn"></button>
-                        <button type="button" class="delete-btn"></button>
-                    </div>
-                </div>
-
-                <!-- Completed Todo -->
-                <div class="todo-item-done">
-                    <div class="todo-text">
-                        <input type="checkbox" name="todo-checkbox" id="todo-checkbox-3" />
-                        <label class="todo-title" for="todo-checkbox-3" data-id="date">todo 1</label>
-                    </div>
-
-                    <div class="btn-container">
-                        <button type="button" class="edit-btn"></button>
-                        <button type="button" class="delete-btn"></button>
-                    </div>
-                </div>
+                <button type="button" id="signup-btn">
+                    Create Account
+                </button>
 
             </div>
 
-            <div class="alert-message">
-                <span class="alert"></span>
+            <div class="auth-divider">
+                <span>OR</span>
             </div>
 
-            <div id="counter">
-                <span class="counter-completed"></span>
-                <span class="counter-left"></span>
+            <div class="auth-panel">
+
+                <h2>Welcome Back</h2>
+
+                <input
+                    type="email"
+                    id="signin-email"
+                    placeholder="Email Address"
+                    autocomplete="email"
+                >
+
+                <input
+                    type="password"
+                    id="signin-password"
+                    placeholder="Password"
+                    autocomplete="current-password"
+                >
+
+                <button type="button" id="signin-btn">
+                    Sign In
+                </button>
+
             </div>
+
+            <p id="auth-message" class="auth-message"
+               role="status" aria-live="polite"></p>
+
+            <p class="auth-footer">
+                Organize your day. One task at a time.
+            </p>
 
         </div>
 
     </div>
 
-    <!-- JavaScript -->
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="app.js"></script>
-</body>
 
+    <!-- MAIN TODO APPLICATION -->
+
+    <div class="section-center" id="todo-app" hidden>
+
+        <!-- ACCOUNT BAR -->
+
+        <div class="account-bar">
+
+            <div class="account-info">
+
+                <span class="online-dot"></span>
+
+                <span id="user-email"></span>
+
+            </div>
+
+            <button type="button" id="signout-btn">
+                Sign Out
+            </button>
+
+        </div>
+
+
+        <!-- HEADER -->
+
+        <div class="todo-form">
+
+            <div class="welcome-text">
+
+                <p class="eyebrow">
+                    YOUR PERSONAL WORKSPACE
+                </p>
+
+                <h3>My Tasks</h3>
+
+                <p class="welcome-subtitle">
+                    Stay organized. Stay productive.
+                </p>
+
+            </div>
+
+            <div class="form-control">
+
+                <input
+                    type="text"
+                    name="todo-list"
+                    id="todo-input"
+                    placeholder="What needs to be done?"
+                >
+
+                <input
+                    type="button"
+                    class="add-btn"
+                    value="Add +"
+                >
+
+            </div>
+
+        </div>
+
+
+        <!-- FILTERS -->
+
+        <div class="controls">
+
+            <div class="filters">
+
+                <span class="active" id="all">All</span>
+
+                <span id="pending">Pending</span>
+
+                <span id="completed">Completed</span>
+
+            </div>
+
+            <button type="button" class="clear-btn">
+                Clear All
+            </button>
+
+        </div>
+
+
+        <!-- TASK LIST -->
+
+        <div class="todo-container">
+
+            <div class="todo-list">
+
+                <!-- Tasks are loaded from Supabase -->
+
+            </div>
+
+            <div class="alert-message">
+
+                <span class="alert"></span>
+
+            </div>
+
+            <div id="counter"></div>
+
+        </div>
+
+        <div class="app-footer">
+            Made for better days. <span>✦</span> TaskNest
+        </div>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="app.js"></script>
+
+</body>
 </html>
