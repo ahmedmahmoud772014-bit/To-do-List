@@ -32,6 +32,7 @@
         <label for="signin-password">Password</label>
         <input id="signin-password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
         <button id="signin-btn" class="primary-button full-button" type="submit">Sign in <span>→</span></button>
+        <button id="forgot-password-btn" class="text-button auth-forgot" type="button">Forgot password?</button>
       </form>
 
       <form id="signup-form" class="auth-form" hidden>
@@ -66,13 +67,20 @@
         <button class="nav-item" type="button" data-view="completed"><span class="nav-icon">✓</span> Completed</button>
       </nav>
       <div class="sidebar-tip"><span class="tip-spark">✦</span><b>Small steps add up.</b><p>Keep showing up. Your progress matters.</p></div>
-      <div class="sidebar-account"><span class="avatar" id="user-avatar">T</span><div class="account-copy"><b id="user-email"></b><small>Personal workspace</small></div><button id="signout-btn" class="icon-button signout-button" type="button" title="Sign out" aria-label="Sign out">↗</button></div>
+      <div class="sidebar-account"><span class="avatar" id="user-avatar">
+          <span id="user-avatar-initial">T</span>
+          <img id="user-avatar-image" alt="Profile picture" hidden>
+        </span><div class="account-copy"><b id="user-email"></b><small>Personal workspace</small></div><button id="signout-btn" class="icon-button signout-button" type="button" title="Sign out" aria-label="Sign out">↗</button></div>
     </aside>
 
     <main class="main-content" id="top">
       <header class="topbar">
         <div><p class="eyebrow" id="today-label">YOUR SPACE</p><h1 id="page-title">Good day. <span>Let’s make it count.</span></h1></div>
-        <div class="top-actions"><button id="notifications-btn" class="quiet-button" type="button" title="Enable reminders">♧ <span>Reminders</span></button><button id="theme-toggle" class="icon-button theme-button" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">◐</button></div>
+        <div class="top-actions">
+          <button id="account-center-btn" class="quiet-button" type="button" title="Open account settings">◉ <span>My Account</span></button>
+          <button id="notifications-btn" class="quiet-button" type="button" title="Enable reminders">♧ <span>Reminders</span></button>
+          <button id="theme-toggle" class="icon-button theme-button" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">◐</button>
+        </div>
       </header>
 
       <section class="stats-grid" aria-label="Task summary">
@@ -123,6 +131,90 @@
       <footer class="app-footer">Made for better days. <span>✦</span> TaskNest</footer>
     </main>
   </div>
+  <!-- ACCOUNT CENTER -->
+  <dialog id="account-dialog" class="account-dialog" aria-labelledby="account-dialog-title">
+    <div class="account-dialog-card">
+      <header class="account-dialog-header">
+        <div>
+          <p class="eyebrow">TASKNEST SETTINGS</p>
+          <h2 id="account-dialog-title">Account Center</h2>
+        </div>
+        <button id="account-close" class="icon-button" type="button" aria-label="Close account center">×</button>
+      </header>
+
+      <div class="account-profile-summary">
+        <div class="profile-avatar" id="profile-avatar">
+          <span id="profile-avatar-initial">T</span>
+          <img id="profile-avatar-image" alt="Your profile picture" hidden>
+        </div>
+        <div class="profile-summary-copy">
+          <b id="profile-heading-name">Your profile</b>
+          <small id="profile-heading-email"></small>
+        </div>
+      </div>
+
+      <nav class="account-tabs" aria-label="Account settings sections">
+        <button type="button" class="account-tab active" data-account-tab="profile">Profile</button>
+        <button type="button" class="account-tab" data-account-tab="security">Security</button>
+        <button type="button" class="account-tab" data-account-tab="preferences">Preferences</button>
+      </nav>
+
+      <section class="account-panel" id="account-panel-profile">
+        <h3>Personal information</h3>
+        <form id="profile-form" class="account-form">
+          <label for="profile-display-name">Display name</label>
+          <input id="profile-display-name" type="text" maxlength="40" placeholder="Enter a display name" required>
+          <label for="profile-email">Email address</label>
+          <input id="profile-email" type="email" readonly>
+          <button type="submit" class="primary-button">Save changes</button>
+        </form>
+
+        <div class="avatar-upload-section">
+          <div>
+            <h3>Profile picture</h3>
+            <p>Your picture is stored privately in your account.</p>
+          </div>
+          <input id="profile-avatar-file" type="file" accept="image/png,image/jpeg,image/webp">
+          <button id="upload-avatar-btn" type="button" class="secondary-button">Upload picture</button>
+        </div>
+      </section>
+
+      <section class="account-panel" id="account-panel-security" hidden>
+        <h3>Change password</h3>
+        <form id="password-form" class="account-form">
+          <label for="new-password">New password</label>
+          <input id="new-password" type="password" minlength="8" autocomplete="new-password" placeholder="At least 8 characters" required>
+          <label for="confirm-password">Confirm new password</label>
+          <input id="confirm-password" type="password" minlength="8" autocomplete="new-password" placeholder="Repeat your new password" required>
+          <button type="submit" class="primary-button">Update password</button>
+        </form>
+        <div class="security-reset">
+          <h3>Password recovery</h3>
+          <p>Send a password reset link to your account email.</p>
+          <button id="reset-password-btn" type="button" class="secondary-button">Send reset email</button>
+        </div>
+      </section>
+
+      <section class="account-panel" id="account-panel-preferences" hidden>
+        <h3>Appearance</h3>
+        <label for="account-theme">Theme</label>
+        <select id="account-theme">
+          <option value="light">Light mode</option>
+          <option value="dark">Dark mode</option>
+        </select>
+        <div class="preference-row">
+          <div>
+            <h3>Browser notifications</h3>
+            <p>Allow TaskNest to show reminders while the site is open.</p>
+          </div>
+          <button id="account-notifications-btn" type="button" class="secondary-button">Enable notifications</button>
+        </div>
+      </section>
+
+      <p id="account-feedback" class="account-feedback" role="status" aria-live="polite"></p>
+    </div>
+  </dialog>
+
   <script src="app.js"></script>
 </body>
 </html>

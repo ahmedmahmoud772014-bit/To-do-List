@@ -5,6 +5,7 @@
 
 const SUPABASE_URL = "https://iyzmysofhqheavjseeio.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_3Yum7ofeLIncUs2sTtxo3A_VHWh1mmr";
+
 if (!window.supabase || !window.supabase.createClient) {
     document.body.innerHTML = '<p style="font-family:sans-serif;padding:30px">Could not load Supabase. Check your internet connection and reload.</p>';
     throw new Error("Supabase library did not load.");
@@ -27,6 +28,30 @@ const signupBtn = $("#signup-btn");
 const signoutBtn = $("#signout-btn");
 const userEmail = $("#user-email");
 const userAvatar = $("#user-avatar");
+const userAvatarInitial = $("#user-avatar-initial");
+const userAvatarImage = $("#user-avatar-image");
+
+// Account Center elements
+const accountDialog = $("#account-dialog");
+const accountCenterBtn = $("#account-center-btn");
+const accountCloseBtn = $("#account-close");
+const accountFeedback = $("#account-feedback");
+const profileForm = $("#profile-form");
+const profileDisplayName = $("#profile-display-name");
+const profileEmail = $("#profile-email");
+const profileHeadingName = $("#profile-heading-name");
+const profileHeadingEmail = $("#profile-heading-email");
+const profileAvatarInitial = $("#profile-avatar-initial");
+const profileAvatarImage = $("#profile-avatar-image");
+const profileAvatarFile = $("#profile-avatar-file");
+const uploadAvatarBtn = $("#upload-avatar-btn");
+const passwordForm = $("#password-form");
+const resetPasswordBtn = $("#reset-password-btn");
+const forgotPasswordBtn = $("#forgot-password-btn");
+const accountTheme = $("#account-theme");
+const accountNotificationsBtn = $("#account-notifications-btn");
+const accountTabs = [...document.querySelectorAll("[data-account-tab]")];
+
 const taskForm = $("#task-form");
 const taskInput = $("#todo-input");
 const categoryInput = $("#task-category");
@@ -91,6 +116,11 @@ function showAuth() {
     editingId = null;
     authSection.hidden = false;
     todoApp.hidden = true;
+    if (accountDialog?.open) accountDialog.close();
+    if (userAvatarInitial) userAvatarInitial.hidden = false;
+    if (userAvatarImage) { userAvatarImage.hidden = true; userAvatarImage.removeAttribute("src"); }
+    if (profileAvatarInitial) profileAvatarInitial.hidden = false;
+    if (profileAvatarImage) { profileAvatarImage.hidden = true; profileAvatarImage.removeAttribute("src"); }
     setAuthTab("signin");
     renderTasks();
 }
@@ -101,7 +131,9 @@ async function openApp(user) {
     authSection.hidden = true;
     todoApp.hidden = false;
     userEmail.textContent = user.email || "Your account";
-    userAvatar.textContent = (user.email || "T").charAt(0).toUpperCase();
+    await refreshAccountProfile(user);
+    const preferredTheme = user.user_metadata?.theme || localStorage.getItem("tasknest-theme") || "light";
+    applyTheme(preferredTheme, false);
     await loadTasks();
 }
 
@@ -156,6 +188,27 @@ signupForm.addEventListener("submit", async (event) => {
     }
 });
 
+forgotPasswordBtn.addEventListener("click", async () => {
+    const email = $("#signin-email").value.trim();
+    if (!email) {
+        setMessage(authMessage, "Enter your email address first.");
+        return;
+    }
+    forgotPasswordBtn.disabled = true;
+    setMessage(authMessage, "Sending password reset email...");
+    try {
+        const { error } = await db.auth.resetPasswordForEmail(email, {
+            redirectTo: window.location.origin + window.location.pathname
+        });
+        if (error) throw error;
+        setMessage(authMessage, "If this email belongs to an account, a password reset link has been sent.", "success");
+    } catch (error) {
+        setMessage(authMessage, error.message || "Could not send the reset email.");
+    } finally {
+        forgotPasswordBtn.disabled = false;
+    }
+});
+
 signoutBtn.addEventListener("click", async () => {
     signoutBtn.disabled = true;
     try {
@@ -172,6 +225,12 @@ signoutBtn.addEventListener("click", async () => {
 db.auth.onAuthStateChange((event, session) => {
     if (event === "SIGNED_OUT") {
         showAuth();
+    } else if (event === "PASSWORD_RECOVERY" && session?.user) {
+        setTimeout(async () => {
+            await openApp(session.user);
+            openAccountCenter("security");
+            setAccountFeedback("Choose a new password below.", "success");
+        }, 0);
     } else if ((event === "SIGNED_IN" || event === "INITIAL_SESSION") && session?.user && !currentUser) {
         // Defer database work outside the auth callback to avoid locking the auth client.
         setTimeout(() => {
@@ -609,22 +668,271 @@ selectedDateClear.addEventListener("click", () => {
     renderAll();
 });
 
-// Theme preference is stored locally; task data remains in Supabase.
-const savedTheme = localStorage.getItem("tasknest-theme");
-if (savedTheme === "dark") document.documentElement.classList.add("dark");
-$("#theme-toggle").addEventListener("click", () => {
-    document.documentElement.classList.toggle("dark");
-    localStorage.setItem("tasknest-theme", document.documentElement.classList.contains("dark") ? "dark" : "light");
+// ==============================================
+// ACCOUNT CENTER: PROFILE, AVATAR, SECURITY
+// ==============================================
+
+function accountDisplayName(user = currentUser) {
+    return user?.user_metadata?.display_name || (user?.email ? user.email.split("@")[0] : "TaskNest user");
+}
+
+function setAccountFeedback(message, type = "error") {
+    if (!accountFeedback) return;
+    accountFeedback.textContent = message || "";
+    accountFeedback.classList.toggle("success-message", type === "success");
+    accountFeedback.classList.toggle("error-message", type === "error");
+}
+
+function setProfileAvatarFallback(user = currentUser) {
+    const initial = accountDisplayName(user).trim().charAt(0).toUpperCase() || "T";
+    if (userAvatarInitial) userAvatarInitial.textContent = initial;
+    if (profileAvatarInitial) profileAvatarInitial.textContent = initial;
+    if (userAvatarImage) {
+        userAvatarImage.hidden = true;
+        userAvatarImage.removeAttribute("src");
+    }
+    if (profileAvatarImage) {
+        profileAvatarImage.hidden = true;
+        profileAvatarImage.removeAttribute("src");
+    }
+}
+
+async function refreshAccountProfile(user = currentUser) {
+    if (!user) return;
+    const displayName = accountDisplayName(user);
+    if (profileDisplayName) profileDisplayName.value = user.user_metadata?.display_name || "";
+    if (profileEmail) profileEmail.value = user.email || "";
+    if (profileHeadingName) profileHeadingName.textContent = displayName;
+    if (profileHeadingEmail) profileHeadingEmail.textContent = user.email || "";
+    if (userEmail) userEmail.textContent = user.email || "Your account";
+    setProfileAvatarFallback(user);
+
+    const avatarPath = user.user_metadata?.avatar_path;
+    if (!avatarPath) return;
+
+    const { data, error } = await db.storage.from("avatars").createSignedUrl(avatarPath, 3600);
+    if (error || !data?.signedUrl) return;
+
+    [userAvatarImage, profileAvatarImage].forEach((image) => {
+        if (!image) return;
+        image.src = data.signedUrl;
+        image.hidden = false;
+    });
+    if (userAvatarInitial) userAvatarInitial.hidden = true;
+    if (profileAvatarInitial) profileAvatarInitial.hidden = true;
+}
+
+function openAccountCenter(tab = "profile") {
+    if (!currentUser || !accountDialog) return;
+    refreshAccountProfile(currentUser);
+    switchAccountTab(tab);
+    setAccountFeedback("");
+    if (accountTheme) accountTheme.value = document.documentElement.classList.contains("dark") ? "dark" : "light";
+    if (typeof accountDialog.showModal === "function") accountDialog.showModal();
+    else accountDialog.setAttribute("open", "");
+}
+
+function switchAccountTab(tabName) {
+    accountTabs.forEach((button) => {
+        const active = button.dataset.accountTab === tabName;
+        button.classList.toggle("active", active);
+        button.setAttribute("aria-selected", String(active));
+    });
+    document.querySelectorAll(".account-panel").forEach((panel) => {
+        panel.hidden = panel.id !== `account-panel-${tabName}`;
+    });
+}
+
+accountCenterBtn.addEventListener("click", () => openAccountCenter("profile"));
+accountCloseBtn.addEventListener("click", () => accountDialog.close());
+accountTabs.forEach((button) => button.addEventListener("click", () => switchAccountTab(button.dataset.accountTab)));
+accountDialog.addEventListener("click", (event) => {
+    if (event.target === accountDialog) accountDialog.close();
 });
 
-$("#notifications-btn").addEventListener("click", async () => {
-    if (!("Notification" in window)) {
-        showTaskFeedback("This browser does not support desktop notifications.");
+profileForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!currentUser) return;
+    const displayName = profileDisplayName.value.trim();
+    if (displayName.length < 2 || displayName.length > 40) {
+        setAccountFeedback("Display name must be between 2 and 40 characters.");
         return;
     }
-    const permission = await Notification.requestPermission();
-    showTaskFeedback(permission === "granted" ? "Reminders are enabled while TaskNest is open." : "Notifications were not enabled.", permission === "granted");
+    const saveButton = profileForm.querySelector('button[type="submit"]');
+    saveButton.disabled = true;
+    saveButton.textContent = "Saving...";
+    try {
+        const { data, error } = await db.auth.updateUser({ data: { display_name: displayName } });
+        if (error) throw error;
+        currentUser = data.user;
+        await refreshAccountProfile(currentUser);
+        setAccountFeedback("Your profile has been updated.", "success");
+    } catch (error) {
+        setAccountFeedback(error.message || "Could not update your profile.");
+    } finally {
+        saveButton.disabled = false;
+        saveButton.textContent = "Save changes";
+    }
 });
+
+uploadAvatarBtn.addEventListener("click", async () => {
+    if (!currentUser) return;
+    const file = profileAvatarFile.files?.[0];
+    if (!file) {
+        setAccountFeedback("Choose an image first.");
+        return;
+    }
+    const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
+    if (!allowedTypes.includes(file.type)) {
+        setAccountFeedback("Choose a JPG, PNG, or WebP image.");
+        return;
+    }
+    if (file.size > 2 * 1024 * 1024) {
+        setAccountFeedback("The image must be 2 MB or smaller.");
+        return;
+    }
+
+    const extensionByType = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" };
+    const path = `${currentUser.id}/avatar.${extensionByType[file.type]}`;
+    uploadAvatarBtn.disabled = true;
+    uploadAvatarBtn.textContent = "Uploading...";
+    try {
+        const { error: uploadError } = await db.storage.from("avatars").upload(path, file, {
+            upsert: true,
+            contentType: file.type,
+            cacheControl: "3600"
+        });
+        if (uploadError) throw uploadError;
+
+        const { data, error } = await db.auth.updateUser({ data: { avatar_path: path } });
+        if (error) throw error;
+        currentUser = data.user;
+        await refreshAccountProfile(currentUser);
+        profileAvatarFile.value = "";
+        setAccountFeedback("Your profile picture has been updated.", "success");
+    } catch (error) {
+        setAccountFeedback(error.message || "Could not upload the image. Check the avatars storage bucket and its policies.");
+    } finally {
+        uploadAvatarBtn.disabled = false;
+        uploadAvatarBtn.textContent = "Upload picture";
+    }
+});
+
+passwordForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const newPassword = $("#new-password").value;
+    const confirmPassword = $("#confirm-password").value;
+    if (newPassword.length < 8) {
+        setAccountFeedback("Use at least 8 characters for your new password.");
+        return;
+    }
+    if (newPassword !== confirmPassword) {
+        setAccountFeedback("The passwords do not match.");
+        return;
+    }
+    const button = passwordForm.querySelector('button[type="submit"]');
+    button.disabled = true;
+    button.textContent = "Updating...";
+    try {
+        const { error } = await db.auth.updateUser({ password: newPassword });
+        if (error) throw error;
+        passwordForm.reset();
+        setAccountFeedback("Your password has been updated.", "success");
+    } catch (error) {
+        setAccountFeedback(error.message || "Could not update your password.");
+    } finally {
+        button.disabled = false;
+        button.textContent = "Update password";
+    }
+});
+
+async function sendPasswordResetEmail(email, feedbackTarget = "account") {
+    if (!email) {
+        if (feedbackTarget === "auth") setMessage(authMessage, "Enter your email address first.");
+        else setAccountFeedback("Your account email is not available.");
+        return;
+    }
+    try {
+        const { error } = await db.auth.resetPasswordForEmail(email, {
+            redirectTo: window.location.origin + window.location.pathname
+        });
+        if (error) throw error;
+        const message = "If this email belongs to an account, a password reset link has been sent.";
+        if (feedbackTarget === "auth") setMessage(authMessage, message, "success");
+        else setAccountFeedback(message, "success");
+    } catch (error) {
+        if (feedbackTarget === "auth") setMessage(authMessage, error.message || "Could not send the reset email.");
+        else setAccountFeedback(error.message || "Could not send the reset email.");
+    }
+}
+
+forgotPasswordBtn.addEventListener("click", async () => {
+    await sendPasswordResetEmail($("#signin-email").value.trim(), "auth");
+});
+
+resetPasswordBtn.addEventListener("click", async () => {
+    await sendPasswordResetEmail(currentUser?.email, "account");
+});
+
+accountTheme.addEventListener("change", async () => {
+    const theme = accountTheme.value;
+    applyTheme(theme, false);
+    if (currentUser) {
+        const { data, error } = await db.auth.updateUser({ data: { theme } });
+        if (error) setAccountFeedback(error.message);
+        else {
+            currentUser = data.user;
+            setAccountFeedback("Your appearance preference has been saved.", "success");
+        }
+    }
+});
+
+async function requestBrowserNotifications(target = "task") {
+    if (!("Notification" in window)) {
+        const message = "This browser does not support notifications.";
+        if (target === "account") setAccountFeedback(message);
+        else showTaskFeedback(message);
+        return;
+    }
+    try {
+        const permission = await Notification.requestPermission();
+        const message = permission === "granted"
+            ? "Notifications are enabled while TaskNest is open."
+            : "Notifications were not enabled.";
+        if (target === "account") setAccountFeedback(message, permission === "granted" ? "success" : "error");
+        else showTaskFeedback(message, permission === "granted");
+        if (accountNotificationsBtn) accountNotificationsBtn.textContent = permission === "granted" ? "Notifications enabled" : "Enable notifications";
+    } catch (error) {
+        if (target === "account") setAccountFeedback(error.message || "Could not enable notifications.");
+        else showTaskFeedback(error.message || "Could not enable notifications.");
+    }
+}
+
+accountNotificationsBtn.addEventListener("click", () => requestBrowserNotifications("account"));
+
+// Theme preference is stored locally and, when signed in, in account metadata.
+function applyTheme(theme, persist = true) {
+    const normalized = theme === "dark" ? "dark" : "light";
+    document.documentElement.classList.toggle("dark", normalized === "dark");
+    localStorage.setItem("tasknest-theme", normalized);
+    if (accountTheme) accountTheme.value = normalized;
+    if (persist && currentUser) {
+        db.auth.updateUser({ data: { theme: normalized } }).then(({ data, error }) => {
+            if (!error && data?.user) currentUser = data.user;
+            else if (error) showTaskFeedback(error.message);
+        });
+    }
+}
+
+const savedTheme = localStorage.getItem("tasknest-theme");
+if (savedTheme === "dark") document.documentElement.classList.add("dark");
+
+$("#theme-toggle").addEventListener("click", () => {
+    const nextTheme = document.documentElement.classList.contains("dark") ? "light" : "dark";
+    applyTheme(nextTheme);
+});
+
+$("#notifications-btn").addEventListener("click", () => requestBrowserNotifications("task"));
 
 function checkReminders() {
     if (!currentUser || !("Notification" in window) || Notification.permission !== "granted") return;
