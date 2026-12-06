@@ -1,264 +1,128 @@
-
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>TaskNest | Your Tasks. Your Space.</title>
-
-    <meta name="description" content="TaskNest helps you organize your daily tasks and stay productive.">
-    <meta name="robots" content="index, follow">
-
-    <link rel="canonical" href="https://ahmedmahmoud772014-bit.github.io/To-do-List/">
-
-    <!-- CSS -->
-    <link rel="stylesheet" href="styles.css">
-
-    <!-- Font Awesome -->
-    <script src="https://kit.fontawesome.com/8e7c793750.js" crossorigin="anonymous"></script>
-
-    <!-- Supabase -->
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TaskNest helps you plan, organize, and complete your daily tasks.">
+  <meta name="theme-color" content="#6758e8">
+  <title>TaskNest — Your Tasks. Your Space.</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
-
 <body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
 
-    <!-- =====================================
-         SIGN UP AND SIGN IN
-    ====================================== -->
+  <!-- AUTH -->
+  <main id="auth-section" class="auth-shell">
+    <section class="auth-card">
+      <div class="brand-mark">T<span>✦</span></div>
+      <p class="eyebrow auth-eyebrow">YOUR PERSONAL WORKSPACE</p>
+      <h1>Make room for<br><span>what matters.</span></h1>
+      <p class="auth-intro">A calmer way to plan your day, keep your focus, and get things done.</p>
 
-    <div id="auth-section" class="auth-section">
+      <div class="auth-tabs" role="tablist" aria-label="Account access">
+        <button class="auth-tab active" id="show-signin" type="button" role="tab" aria-selected="true">Sign in</button>
+        <button class="auth-tab" id="show-signup" type="button" role="tab" aria-selected="false">Create account</button>
+      </div>
 
-        <div class="auth-card">
+      <form id="signin-form" class="auth-form">
+        <label for="signin-email">Email address</label>
+        <input id="signin-email" type="email" autocomplete="email" placeholder="you@example.com" required>
+        <label for="signin-password">Password</label>
+        <input id="signin-password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+        <button id="signin-btn" class="primary-button full-button" type="submit">Sign in <span>→</span></button>
+      </form>
 
-            <div class="brand-icon">✓</div>
+      <form id="signup-form" class="auth-form" hidden>
+        <label for="signup-email">Email address</label>
+        <input id="signup-email" type="email" autocomplete="email" placeholder="you@example.com" required>
+        <label for="signup-password">Create password</label>
+        <input id="signup-password" type="password" autocomplete="new-password" minlength="6" placeholder="At least 6 characters" required>
+        <button id="signup-btn" class="primary-button full-button" type="submit">Create my account <span>→</span></button>
+      </form>
+      <p id="auth-message" class="message" role="status" aria-live="polite"></p>
+      <p class="auth-footnote">Simple plans. Clear mind. Better days.</p>
+    </section>
+    <aside class="auth-art" aria-label="TaskNest introduction">
+      <div class="art-topline"><span class="live-dot"></span> A LITTLE MORE FOCUS, EVERY DAY</div>
+      <div class="art-orbit orbit-a"></div><div class="art-orbit orbit-b"></div>
+      <div class="art-note note-one"><span class="note-check">✓</span><div><b>Plan the important</b><small>One step at a time</small></div></div>
+      <div class="art-note note-two"><span class="note-star">✦</span><div><b>Make progress</b><small>Celebrate every win</small></div></div>
+      <div class="art-center"><div class="nest-symbol"><i></i><i></i><i></i><b>✓</b></div><h2>TaskNest</h2><p>Your tasks. Your space.</p></div>
+      <div class="art-bottom">BUILT FOR YOUR EVERYDAY MOMENTUM</div>
+    </aside>
+  </main>
 
-            <h1>TaskNest</h1>
+  <!-- APP -->
+  <div id="todo-app" class="app-shell" hidden>
+    <aside class="sidebar">
+      <a class="brand-lockup" href="#top" aria-label="TaskNest home"><span class="brand-mini">T✦</span><span>TaskNest</span></a>
+      <p class="side-label">WORKSPACE</p>
+      <nav class="side-nav" aria-label="Task views">
+        <button class="nav-item active" type="button" data-view="all"><span class="nav-icon">▦</span> Overview</button>
+        <button class="nav-item" type="button" data-view="today"><span class="nav-icon">◷</span> Today</button>
+        <button class="nav-item" type="button" data-view="upcoming"><span class="nav-icon">▣</span> Upcoming</button>
+        <button class="nav-item" type="button" data-view="completed"><span class="nav-icon">✓</span> Completed</button>
+      </nav>
+      <div class="sidebar-tip"><span class="tip-spark">✦</span><b>Small steps add up.</b><p>Keep showing up. Your progress matters.</p></div>
+      <div class="sidebar-account"><span class="avatar" id="user-avatar">T</span><div class="account-copy"><b id="user-email"></b><small>Personal workspace</small></div><button id="signout-btn" class="icon-button signout-button" type="button" title="Sign out" aria-label="Sign out">↗</button></div>
+    </aside>
 
-            <p class="auth-subtitle">
-                Your Tasks. Your Space.
-            </p>
+    <main class="main-content" id="top">
+      <header class="topbar">
+        <div><p class="eyebrow" id="today-label">YOUR SPACE</p><h1 id="page-title">Good day. <span>Let’s make it count.</span></h1></div>
+        <div class="top-actions"><button id="notifications-btn" class="quiet-button" type="button" title="Enable reminders">♧ <span>Reminders</span></button><button id="theme-toggle" class="icon-button theme-button" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">◐</button></div>
+      </header>
 
+      <section class="stats-grid" aria-label="Task summary">
+        <article class="stat-card stat-total"><div class="stat-top"><span>Total tasks</span><span class="stat-icon">▦</span></div><strong id="stat-total">0</strong><small>Everything on your list</small></article>
+        <article class="stat-card stat-progress"><div class="stat-top"><span>Completed</span><span class="stat-icon">✓</span></div><strong id="stat-completed">0</strong><small>Good work, keep going</small></article>
+        <article class="stat-card stat-pending"><div class="stat-top"><span>In progress</span><span class="stat-icon">◷</span></div><strong id="stat-pending">0</strong><small>One thing at a time</small></article>
+        <article class="stat-card stat-rate"><div class="stat-top"><span>Completion rate</span><span class="stat-icon">↗</span></div><strong id="stat-rate">0%</strong><div class="progress-track"><span id="progress-fill"></span></div></article>
+      </section>
 
-            <!-- SIGN UP -->
+      <section class="workspace-grid">
+        <div class="task-column">
+          <section class="panel quick-add-panel">
+            <div class="section-heading"><div><p class="eyebrow">CLEAR YOUR MIND</p><h2>Add a task</h2></div><span class="heading-spark">✦</span></div>
+            <form id="task-form" class="task-form">
+              <label class="sr-only" for="todo-input">Task title</label>
+              <input id="todo-input" type="text" maxlength="180" placeholder="What would you like to get done?" required>
+              <div class="form-options">
+                <label class="field-wrap"><span>Category</span><select id="task-category"><option>Personal</option><option>Study</option><option>Work</option><option>Health</option><option>Other</option></select></label>
+                <label class="field-wrap"><span>Priority</span><select id="task-priority"><option value="low">Low</option><option value="medium" selected>Medium</option><option value="high">High</option></select></label>
+                <label class="field-wrap"><span>Due date</span><input id="task-due-date" type="date"></label>
+                <label class="field-wrap reminder-field"><span>Reminder</span><input id="task-reminder" type="datetime-local"></label>
+              </div>
+              <div class="form-bottom"><small id="edit-hint">Tip: drag tasks to change their order.</small><div class="form-buttons"><button id="cancel-edit" class="text-button" type="button" hidden>Cancel</button><button id="submit-task" class="primary-button" type="submit">Add task <span>＋</span></button></div></div>
+            </form>
+          </section>
 
-            <div class="auth-panel">
-
-                <h2>Create Account</h2>
-
-                <input
-                    type="email"
-                    id="signup-email"
-                    placeholder="Email Address"
-                    autocomplete="email"
-                >
-
-                <input
-                    type="password"
-                    id="signup-password"
-                    placeholder="Password"
-                    autocomplete="new-password"
-                >
-
-                <button type="button" id="signup-btn">
-                    Sign Up
-                </button>
-
-            </div>
-
-
-            <!-- DIVIDER -->
-
-            <div class="auth-divider">
-                <span>OR</span>
-            </div>
-
-
-            <!-- SIGN IN -->
-
-            <div class="auth-panel">
-
-                <h2>Welcome Back</h2>
-
-                <input
-                    type="email"
-                    id="signin-email"
-                    placeholder="Email Address"
-                    autocomplete="email"
-                >
-
-                <input
-                    type="password"
-                    id="signin-password"
-                    placeholder="Password"
-                    autocomplete="current-password"
-                >
-
-                <button type="button" id="signin-btn">
-                    Sign In
-                </button>
-
-            </div>
-
-
-            <!-- AUTH MESSAGE -->
-
-            <p
-                id="auth-message"
-                class="auth-message"
-                role="status"
-                aria-live="polite">
-            </p>
-
-
-            <p class="auth-footer">
-                Organize your day. One task at a time.
-            </p>
-
+          <section class="panel tasks-panel">
+            <div class="section-heading task-heading"><div><p class="eyebrow">YOUR PLAN</p><h2 id="list-heading">All tasks <span id="visible-count">0</span></h2></div><button id="clear-all" class="text-button danger-text" type="button">Clear all</button></div>
+            <div class="task-toolbar"><label class="search-box"><span>⌕</span><input id="task-search" type="search" placeholder="Search your tasks..."></label><select id="category-filter" aria-label="Filter by category"><option value="all">All categories</option><option>Personal</option><option>Study</option><option>Work</option><option>Health</option><option>Other</option></select></div>
+            <div class="status-filters" aria-label="Filter tasks"><button class="filter-chip active" type="button" data-filter="all">All</button><button class="filter-chip" type="button" data-filter="pending">To do</button><button class="filter-chip" type="button" data-filter="completed">Done</button></div>
+            <div id="todo-list" class="todo-list" aria-live="polite"></div>
+            <div id="empty-state" class="empty-state"><div class="empty-art">✦</div><h3>A fresh space to begin</h3><p>Add your first task and make today yours.</p></div>
+            <p id="task-feedback" class="task-feedback" role="status" aria-live="polite"></p>
+          </section>
         </div>
 
-    </div>
-
-
-    <!-- =====================================
-         MAIN TODO APPLICATION
-    ====================================== -->
-
-    <div class="section-center" id="todo-app" hidden>
-
-
-        <!-- ACCOUNT BAR -->
-
-        <div class="account-bar">
-
-            <div class="account-info">
-
-                <span class="online-dot"></span>
-
-                <span id="user-email"></span>
-
-            </div>
-
-            <button type="button" id="signout-btn">
-                Sign Out
-            </button>
-
-        </div>
-
-
-        <!-- TODO HEADER -->
-
-        <div class="todo-form">
-
-            <div class="welcome-text">
-
-                <p class="eyebrow">
-                    YOUR PERSONAL WORKSPACE
-                </p>
-
-                <h3>My Tasks</h3>
-
-                <p class="welcome-subtitle">
-                    Stay organized. Stay productive.
-                </p>
-
-            </div>
-
-
-            <!-- ADD TASK -->
-
-            <div class="form-control">
-
-                <input
-                    type="text"
-                    name="todo-list"
-                    id="todo-input"
-                    placeholder="What needs to be done?"
-                >
-
-                <input
-                    type="button"
-                    class="add-btn"
-                    value="Add +"
-                >
-
-            </div>
-
-        </div>
-
-
-        <!-- FILTERS -->
-
-        <div class="controls">
-
-            <div class="filters">
-
-                <span class="active" id="all">
-                    All
-                </span>
-
-                <span id="pending">
-                    Pending
-                </span>
-
-                <span id="completed">
-                    Completed
-                </span>
-
-            </div>
-
-
-            <button type="button" class="clear-btn">
-                Clear All
-            </button>
-
-        </div>
-
-
-        <!-- TODO LIST -->
-
-        <div class="todo-container">
-
-            <div class="todo-list">
-                <!-- Tasks will be loaded from Supabase -->
-            </div>
-
-
-            <!-- ALERT MESSAGE -->
-
-            <div class="alert-message">
-
-                <span class="alert"></span>
-
-            </div>
-
-
-            <!-- TASK COUNTER -->
-
-            <div id="counter"></div>
-
-        </div>
-
-
-        <!-- FOOTER -->
-
-        <div class="app-footer">
-            Made for better days. <span>✦</span> TaskNest
-        </div>
-
-    </div>
-
-
-    <!-- =====================================
-         JAVASCRIPT
-    ====================================== -->
-
-    <script src="app.js"></script>
-
+        <aside class="right-column">
+          <section class="panel calendar-panel">
+            <div class="section-heading"><div><p class="eyebrow">STAY ON TRACK</p><h2>Calendar</h2></div><div class="calendar-arrows"><button id="calendar-prev" class="icon-button" type="button" aria-label="Previous month">‹</button><button id="calendar-next" class="icon-button" type="button" aria-label="Next month">›</button></div></div>
+            <div id="calendar-month" class="calendar-month"></div>
+            <div class="calendar-grid" id="calendar-grid" aria-label="Monthly calendar"></div>
+            <button id="clear-date-filter" class="text-button calendar-clear" type="button" hidden>Clear date filter</button>
+          </section>
+          <section class="panel upcoming-panel"><div class="section-heading"><div><p class="eyebrow">COMING UP</p><h2>Next deadlines</h2></div><span class="upcoming-icon">◷</span></div><div id="upcoming-list" class="upcoming-list"><p class="muted-copy">No upcoming deadlines yet.</p></div></section>
+          <section class="quote-card"><span>✦ A NOTE TO SELF</span><p>Progress, not perfection. Every completed task is a little win.</p></section>
+        </aside>
+      </section>
+      <footer class="app-footer">Made for better days. <span>✦</span> TaskNest</footer>
+    </main>
+  </div>
+  <script src="app.js"></script>
 </body>
-
 </html>
