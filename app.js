@@ -58,7 +58,7 @@ let currentFilter = "all";
 
 
 // ==========================================
-// AUTHENTICATION MESSAGES
+// MESSAGES
 // ==========================================
 
 function showAuthMessage(message) {
@@ -77,7 +77,7 @@ function displayAlert(message, action) {
 
 
 // ==========================================
-// SHOW APPLICATION
+// OPEN TODO APP
 // ==========================================
 
 async function openTodoApp(user) {
@@ -86,11 +86,13 @@ async function openTodoApp(user) {
 
     authSection.hidden = true;
     todoApp.hidden = false;
-    signoutBtn.hidden = false;
 
     userEmail.textContent = user.email || "";
 
     currentFilter = "all";
+    editingTodoId = null;
+    submit.value = "Add";
+
     setActiveFilter();
 
     await loadTodos();
@@ -111,12 +113,14 @@ function showLoginScreen() {
 
     authSection.hidden = false;
     todoApp.hidden = true;
-    signoutBtn.hidden = true;
 
     signupPassword.value = "";
     signinPassword.value = "";
 
     userEmail.textContent = "";
+
+    submit.value = "Add";
+    input.value = "";
 
     renderTodos();
 }
@@ -152,7 +156,8 @@ signupBtn.addEventListener("click", async () => {
             password: password,
 
             options: {
-                emailRedirectTo: window.location.origin + window.location.pathname
+                emailRedirectTo:
+                    window.location.origin + window.location.pathname
             }
 
         });
@@ -270,7 +275,7 @@ signoutBtn.addEventListener("click", async () => {
 
 
 // ==========================================
-// LOAD TODOS FROM SUPABASE
+// LOAD TODOS
 // ==========================================
 
 async function loadTodos() {
@@ -369,7 +374,6 @@ function renderTodos() {
         buttons.appendChild(editBtn);
         buttons.appendChild(deleteBtn);
 
-
         todoItem.appendChild(todoText);
         todoItem.appendChild(buttons);
 
@@ -395,18 +399,13 @@ submit.addEventListener("click", async () => {
         return;
     }
 
-    if (isHTML(title)) {
-        displayAlert("HTML tags are not allowed!", "danger");
-        return;
-    }
-
     submit.disabled = true;
 
     try {
 
-        // UPDATE TODO
-
         if (editingTodoId) {
+
+            // UPDATE
 
             const { error } = await db
                 .from("todos")
@@ -438,11 +437,9 @@ submit.addEventListener("click", async () => {
 
             displayAlert("Task updated successfully!", "success");
 
-        }
+        } else {
 
-        // ADD TODO
-
-        else {
+            // ADD
 
             const { data, error } = await db
                 .from("todos")
@@ -485,7 +482,7 @@ submit.addEventListener("click", async () => {
 
 
 // ==========================================
-// EDIT AND DELETE TODOS
+// EDIT AND DELETE
 // ==========================================
 
 todoListDiv.addEventListener("click", async (event) => {
@@ -501,9 +498,9 @@ todoListDiv.addEventListener("click", async (event) => {
     const id = todoItem.dataset.id;
 
 
-    // DELETE TODO
-
     if (button.classList.contains("delete-btn")) {
+
+        // DELETE
 
         const { error } = await db
             .from("todos")
@@ -517,16 +514,21 @@ todoListDiv.addEventListener("click", async (event) => {
 
         todosArray = todosArray.filter(todo => todo.id !== id);
 
+        if (editingTodoId === id) {
+            editingTodoId = null;
+            input.value = "";
+            submit.value = "Add";
+        }
+
         renderTodos();
 
         displayAlert("Task deleted successfully!", "success");
 
     }
 
-
-    // EDIT TODO
-
     else if (button.classList.contains("edit-btn")) {
+
+        // EDIT
 
         const todo = todosArray.find(todo => todo.id === id);
 
@@ -582,12 +584,10 @@ todoListDiv.addEventListener("change", async (event) => {
     todosArray = todosArray.map(todo => {
 
         if (todo.id === id) {
-
             return {
                 ...todo,
                 completed: completed
             };
-
         }
 
         return todo;
@@ -600,7 +600,7 @@ todoListDiv.addEventListener("change", async (event) => {
 
 
 // ==========================================
-// FILTER TODOS
+// FILTERS
 // ==========================================
 
 function setActiveFilter() {
@@ -630,7 +630,7 @@ controls.addEventListener("click", event => {
 
 
 // ==========================================
-// CLEAR ALL TODOS
+// CLEAR ALL
 // ==========================================
 
 clearAllBtn.addEventListener("click", clearAllTodos);
@@ -641,7 +641,9 @@ async function clearAllTodos() {
         return;
     }
 
-    const confirmed = confirm("Are you sure you want to clear all tasks?");
+    const confirmed = confirm(
+        "Are you sure you want to clear all tasks?"
+    );
 
     if (!confirmed) return;
 
@@ -651,16 +653,14 @@ async function clearAllTodos() {
         .eq("user_id", currentUser.id);
 
     if (error) {
-
         displayAlert(error.message, "danger");
-
         return;
-
     }
 
     todosArray = [];
 
     editingTodoId = null;
+    input.value = "";
     submit.value = "Add";
 
     renderTodos();
@@ -671,7 +671,7 @@ async function clearAllTodos() {
 
 
 // ==========================================
-// UPDATE COUNTER
+// COUNTER
 // ==========================================
 
 function updateCounter() {
@@ -693,24 +693,7 @@ function updateCounter() {
 
 
 // ==========================================
-// CHECK HTML INPUT
-// ==========================================
-
-function isHTML(text) {
-
-    const element = document.createElement("div");
-
-    element.innerHTML = text;
-
-    return Array.from(element.childNodes).some(
-        node => node.nodeType === 1
-    );
-
-}
-
-
-// ==========================================
-// PRESS ENTER TO ADD TODO
+// ENTER KEY
 // ==========================================
 
 input.addEventListener("keydown", event => {
@@ -727,25 +710,21 @@ input.addEventListener("keydown", event => {
 
 
 // ==========================================
-// INITIALIZE APPLICATION
+// INITIALIZE APP
 // ==========================================
 
 async function initializeApp() {
 
     authSection.hidden = false;
     todoApp.hidden = true;
-    signoutBtn.hidden = true;
 
     try {
 
         const { data, error } = await db.auth.getSession();
 
         if (error) {
-
             showAuthMessage(error.message);
-
             return;
-
         }
 
         if (data.session) {
@@ -772,3 +751,4 @@ async function initializeApp() {
 // ==========================================
 
 initializeApp();
+
