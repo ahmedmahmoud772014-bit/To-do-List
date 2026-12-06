@@ -4,6 +4,7 @@
 
 <head>
     <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>TaskNest | Your Tasks. Your Space.</title>
@@ -11,15 +12,24 @@
     <meta name="description" content="TaskNest helps you organize your daily tasks and stay productive.">
     <meta name="robots" content="index, follow">
 
+    <link rel="canonical" href="https://ahmedmahmoud772014-bit.github.io/To-do-List/">
+
+    <!-- CSS -->
     <link rel="stylesheet" href="styles.css">
 
+    <!-- Font Awesome -->
+    <script src="https://kit.fontawesome.com/8e7c793750.js" crossorigin="anonymous"></script>
+
+    <!-- Supabase -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 </head>
 
 <body>
 
-    <!-- SIGN IN AND SIGN UP -->
+    <!-- =====================================
+         SIGN UP AND SIGN IN
+    ====================================== -->
 
     <div id="auth-section" class="auth-section">
 
@@ -32,6 +42,9 @@
             <p class="auth-subtitle">
                 Your Tasks. Your Space.
             </p>
+
+
+            <!-- SIGN UP -->
 
             <div class="auth-panel">
 
@@ -52,14 +65,20 @@
                 >
 
                 <button type="button" id="signup-btn">
-                    Create Account
+                    Sign Up
                 </button>
 
             </div>
 
+
+            <!-- DIVIDER -->
+
             <div class="auth-divider">
                 <span>OR</span>
             </div>
+
+
+            <!-- SIGN IN -->
 
             <div class="auth-panel">
 
@@ -85,8 +104,16 @@
 
             </div>
 
-            <p id="auth-message" class="auth-message"
-               role="status" aria-live="polite"></p>
+
+            <!-- AUTH MESSAGE -->
+
+            <p
+                id="auth-message"
+                class="auth-message"
+                role="status"
+                aria-live="polite">
+            </p>
+
 
             <p class="auth-footer">
                 Organize your day. One task at a time.
@@ -97,9 +124,12 @@
     </div>
 
 
-    <!-- MAIN TODO APPLICATION -->
+    <!-- =====================================
+         MAIN TODO APPLICATION
+    ====================================== -->
 
     <div class="section-center" id="todo-app" hidden>
+
 
         <!-- ACCOUNT BAR -->
 
@@ -120,7 +150,7 @@
         </div>
 
 
-        <!-- HEADER -->
+        <!-- TODO HEADER -->
 
         <div class="todo-form">
 
@@ -137,6 +167,9 @@
                 </p>
 
             </div>
+
+
+            <!-- ADD TASK -->
 
             <div class="form-control">
 
@@ -164,13 +197,20 @@
 
             <div class="filters">
 
-                <span class="active" id="all">All</span>
+                <span class="active" id="all">
+                    All
+                </span>
 
-                <span id="pending">Pending</span>
+                <span id="pending">
+                    Pending
+                </span>
 
-                <span id="completed">Completed</span>
+                <span id="completed">
+                    Completed
+                </span>
 
             </div>
+
 
             <button type="button" class="clear-btn">
                 Clear All
@@ -179,15 +219,16 @@
         </div>
 
 
-        <!-- TASK LIST -->
+        <!-- TODO LIST -->
 
         <div class="todo-container">
 
             <div class="todo-list">
-
-                <!-- Tasks are loaded from Supabase -->
-
+                <!-- Tasks will be loaded from Supabase -->
             </div>
+
+
+            <!-- ALERT MESSAGE -->
 
             <div class="alert-message">
 
@@ -195,9 +236,15 @@
 
             </div>
 
+
+            <!-- TASK COUNTER -->
+
             <div id="counter"></div>
 
         </div>
+
+
+        <!-- FOOTER -->
 
         <div class="app-footer">
             Made for better days. <span>✦</span> TaskNest
@@ -206,9 +253,12 @@
     </div>
 
 
-    <!-- JAVASCRIPT -->
+    <!-- =====================================
+         JAVASCRIPT
+    ====================================== -->
 
     <script src="app.js"></script>
 
 </body>
+
 </html>
