@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="TaskNest helps you plan, organize, and complete your daily tasks.">
+  <meta name="description" content="Progress Ledger helps you plan, organize, and complete your daily tasks.">
   <meta name="theme-color" content="#6758e8">
-  <title>TaskNest — Your Tasks. Your Space.</title>
+  <title>Progress Ledger — Plan. Track. Achieve.</title>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="productivity.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -13,17 +13,20 @@
 <body>
   <div class="ambient ambient-one"></div>
   <div class="ambient ambient-two"></div>
+
   <!-- AUTH -->
   <main id="auth-section" class="auth-shell">
     <section class="auth-card">
-      <div class="brand-mark">T<span>✦</span></div>
+      <div class="brand-mark">P<span>✦</span></div>
       <p class="eyebrow auth-eyebrow">YOUR PERSONAL WORKSPACE</p>
       <h1>Make room for<br><span>what matters.</span></h1>
       <p class="auth-intro">A calmer way to plan your day, keep your focus, and get things done.</p>
+
       <div class="auth-tabs" role="tablist" aria-label="Account access">
         <button class="auth-tab active" id="show-signin" type="button" role="tab" aria-selected="true">Sign in</button>
         <button class="auth-tab" id="show-signup" type="button" role="tab" aria-selected="false">Create account</button>
       </div>
+
       <form id="signin-form" class="auth-form">
         <label for="signin-email">Email address</label>
         <input id="signin-email" type="email" autocomplete="email" placeholder="you@example.com" required>
@@ -32,6 +35,7 @@
         <button id="signin-btn" class="primary-button full-button" type="submit">Sign in <span>→</span></button>
         <button id="forgot-password-btn" class="text-button auth-forgot" type="button">Forgot password?</button>
       </form>
+
       <form id="signup-form" class="auth-form" hidden>
         <label for="signup-email">Email address</label>
         <input id="signup-email" type="email" autocomplete="email" placeholder="you@example.com" required>
@@ -39,15 +43,32 @@
         <input id="signup-password" type="password" autocomplete="new-password" minlength="6" placeholder="At least 6 characters" required>
         <button id="signup-btn" class="primary-button full-button" type="submit">Create my account <span>→</span></button>
       </form>
+
       <p id="auth-message" class="message" role="status" aria-live="polite"></p>
       <p class="auth-footnote">Simple plans. Clear mind. Better days.</p>
     </section>
-    <aside class="auth-art" aria-label="TaskNest introduction">
+
+    <aside class="auth-art" aria-label="Progress Ledger introduction">
       <div class="art-topline"><span class="live-dot"></span> A LITTLE MORE FOCUS, EVERY DAY</div>
-      <div class="art-orbit orbit-a"></div><div class="art-orbit orbit-b"></div>
-      <div class="art-note note-one"><span class="note-check">✓</span><div><b>Plan the important</b><small>One step at a time</small></div></div>
-      <div class="art-note note-two"><span class="note-star">✦</span><div><b>Make progress</b><small>Celebrate every win</small></div></div>
-      <div class="art-center"><div class="nest-symbol"><i></i><i></i><i></i><b>✓</b></div><h2>TaskNest</h2><p>Your tasks. Your space.</p></div>
+      <div class="art-orbit orbit-a"></div>
+      <div class="art-orbit orbit-b"></div>
+
+      <div class="art-note note-one">
+        <span class="note-check">✓</span>
+        <div><b>Plan the important</b><small>One step at a time</small></div>
+      </div>
+
+      <div class="art-note note-two">
+        <span class="note-star">✦</span>
+        <div><b>Make progress</b><small>Celebrate every win</small></div>
+      </div>
+
+      <div class="art-center">
+        <div class="nest-symbol"><i></i><i></i><i></i><b>✓</b></div>
+        <h2>Progress Ledger</h2>
+        <p>Plan. Track. Achieve.</p>
+      </div>
+
       <div class="art-bottom">BUILT FOR YOUR EVERYDAY MOMENTUM</div>
     </aside>
   </main>
@@ -55,21 +76,46 @@
   <!-- APP -->
   <div id="todo-app" class="app-shell" hidden>
     <aside class="sidebar">
-      <a class="brand-lockup" href="#top" aria-label="TaskNest home"><span class="brand-mini">T✦</span><span>TaskNest</span></a>
+      <a class="brand-lockup" href="#top" aria-label="Progress Ledger home">
+        <span class="brand-mini">P✦</span>
+        <span>Progress Ledger</span>
+      </a>
+
       <p class="side-label">WORKSPACE</p>
+
       <nav class="side-nav" aria-label="Task views">
         <button class="nav-item active" type="button" data-view="all"><span class="nav-icon">▦</span> Overview</button>
         <button class="nav-item" type="button" data-view="today"><span class="nav-icon">◷</span> Today</button>
         <button class="nav-item" type="button" data-view="upcoming"><span class="nav-icon">▣</span> Upcoming</button>
         <button class="nav-item" type="button" data-view="completed"><span class="nav-icon">✓</span> Completed</button>
       </nav>
-      <div class="sidebar-tip"><span class="tip-spark">✦</span><b>Small steps add up.</b><p>Keep showing up. Your progress matters.</p></div>
-      <div class="sidebar-account"><span class="avatar" id="user-avatar"><span id="user-avatar-initial">T</span><img id="user-avatar-image" alt="Profile picture" hidden></span><div class="account-copy"><b id="user-email"></b><small>Personal workspace</small></div><button id="signout-btn" class="icon-button signout-button" type="button" title="Sign out" aria-label="Sign out">↗</button></div>
+
+      <div class="sidebar-tip">
+        <span class="tip-spark">✦</span>
+        <b>Small steps add up.</b>
+        <p>Keep showing up. Your progress matters.</p>
+      </div>
+
+      <div class="sidebar-account">
+        <span class="avatar" id="user-avatar">
+          <span id="user-avatar-initial">P</span>
+          <img id="user-avatar-image" alt="Profile picture" hidden>
+        </span>
+        <div class="account-copy">
+          <b id="user-email"></b>
+          <small>Personal workspace</small>
+        </div>
+        <button id="signout-btn" class="icon-button signout-button" type="button" title="Sign out" aria-label="Sign out">↗</button>
+      </div>
     </aside>
 
     <main class="main-content" id="top">
       <header class="topbar">
-        <div><p class="eyebrow" id="today-label">YOUR SPACE</p><h1 id="page-title">Good day. <span>Let’s make it count.</span></h1></div>
+        <div>
+          <p class="eyebrow" id="today-label">YOUR SPACE</p>
+          <h1 id="page-title">Good day. <span>Let’s make it count.</span></h1>
+        </div>
+
         <div class="top-actions">
           <button id="account-center-btn" class="quiet-button" type="button" title="Open account settings">◉ <span>My Account</span></button>
           <button id="notifications-btn" class="quiet-button" type="button" title="Enable reminders">♧ <span>Reminders</span></button>
@@ -77,79 +123,294 @@
         </div>
       </header>
 
-      <!-- TASKNEST 3.0 WELCOME -->
+      <!-- PROGRESS LEDGER: WELCOME -->
       <section class="tn-welcome panel">
-        <div><p class="eyebrow">YOUR DAILY MOMENTUM</p><h2 id="tn-welcome-title">Welcome back!</h2><p id="tn-welcome-copy">A fresh day is a fresh chance to make progress.</p></div>
+        <div>
+          <p class="eyebrow">YOUR DAILY MOMENTUM</p>
+          <h2 id="tn-welcome-title">Welcome back!</h2>
+          <p id="tn-welcome-copy">A fresh day is a fresh chance to make progress.</p>
+        </div>
         <div class="tn-welcome-mark" aria-hidden="true">✦</div>
       </section>
 
       <section class="stats-grid" aria-label="Task summary">
-        <article class="stat-card stat-total"><div class="stat-top"><span>Total tasks</span><span class="stat-icon">▦</span></div><strong id="stat-total">0</strong><small>Everything on your list</small></article>
-        <article class="stat-card stat-progress"><div class="stat-top"><span>Completed</span><span class="stat-icon">✓</span></div><strong id="stat-completed">0</strong><small>Good work, keep going</small></article>
-        <article class="stat-card stat-pending"><div class="stat-top"><span>In progress</span><span class="stat-icon">◷</span></div><strong id="stat-pending">0</strong><small>One thing at a time</small></article>
-        <article class="stat-card stat-rate"><div class="stat-top"><span>Completion rate</span><span class="stat-icon">↗</span></div><strong id="stat-rate">0%</strong><div class="progress-track"><span id="progress-fill"></span></div></article>
+        <article class="stat-card stat-total">
+          <div class="stat-top"><span>Total tasks</span><span class="stat-icon">▦</span></div>
+          <strong id="stat-total">0</strong>
+          <small>Everything on your list</small>
+        </article>
+
+        <article class="stat-card stat-progress">
+          <div class="stat-top"><span>Completed</span><span class="stat-icon">✓</span></div>
+          <strong id="stat-completed">0</strong>
+          <small>Good work, keep going</small>
+        </article>
+
+        <article class="stat-card stat-pending">
+          <div class="stat-top"><span>In progress</span><span class="stat-icon">◷</span></div>
+          <strong id="stat-pending">0</strong>
+          <small>One thing at a time</small>
+        </article>
+
+        <article class="stat-card stat-rate">
+          <div class="stat-top"><span>Completion rate</span><span class="stat-icon">↗</span></div>
+          <strong id="stat-rate">0%</strong>
+          <div class="progress-track"><span id="progress-fill"></span></div>
+        </article>
       </section>
 
       <section class="workspace-grid">
         <div class="task-column">
           <section class="panel quick-add-panel">
-            <div class="section-heading"><div><p class="eyebrow">CLEAR YOUR MIND</p><h2>Add a task</h2></div><span class="heading-spark">✦</span></div>
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">CLEAR YOUR MIND</p>
+                <h2>Add a task</h2>
+              </div>
+              <span class="heading-spark">✦</span>
+            </div>
+
             <form id="task-form" class="task-form">
               <label class="sr-only" for="todo-input">Task title</label>
               <input id="todo-input" type="text" maxlength="180" placeholder="What would you like to get done?" required>
+
               <div class="form-options">
-                <label class="field-wrap"><span>Category</span><select id="task-category"><option>Personal</option><option>Study</option><option>Work</option><option>Health</option><option>Other</option></select></label>
-                <label class="field-wrap"><span>Priority</span><select id="task-priority"><option value="low">Low</option><option value="medium" selected>Medium</option><option value="high">High</option></select></label>
-                <label class="field-wrap"><span>Due date</span><input id="task-due-date" type="date"></label>
-                <label class="field-wrap reminder-field"><span>Reminder</span><input id="task-reminder" type="datetime-local"></label>
+                <label class="field-wrap">
+                  <span>Category</span>
+                  <select id="task-category">
+                    <option>Personal</option>
+                    <option>Study</option>
+                    <option>Work</option>
+                    <option>Health</option>
+                    <option>Other</option>
+                  </select>
+                </label>
+
+                <label class="field-wrap">
+                  <span>Priority</span>
+                  <select id="task-priority">
+                    <option value="low">Low</option>
+                    <option value="medium" selected>Medium</option>
+                    <option value="high">High</option>
+                  </select>
+                </label>
+
+                <label class="field-wrap">
+                  <span>Due date</span>
+                  <input id="task-due-date" type="date">
+                </label>
+
+                <label class="field-wrap reminder-field">
+                  <span>Reminder</span>
+                  <input id="task-reminder" type="datetime-local">
+                </label>
               </div>
-              <div class="form-bottom"><small id="edit-hint">Tip: drag tasks to change their order.</small><div class="form-buttons"><button id="cancel-edit" class="text-button" type="button" hidden>Cancel</button><button id="submit-task" class="primary-button" type="submit">Add task <span>＋</span></button></div></div>
+
+              <div class="form-bottom">
+                <small id="edit-hint">Tip: drag tasks to change their order.</small>
+                <div class="form-buttons">
+                  <button id="cancel-edit" class="text-button" type="button" hidden>Cancel</button>
+                  <button id="submit-task" class="primary-button" type="submit">Add task <span>＋</span></button>
+                </div>
+              </div>
             </form>
           </section>
+
           <section class="panel tasks-panel">
-            <div class="section-heading task-heading"><div><p class="eyebrow">YOUR PLAN</p><h2 id="list-heading">All tasks <span id="visible-count">0</span></h2></div><button id="clear-all" class="text-button danger-text" type="button">Clear all</button></div>
-            <div class="task-toolbar"><label class="search-box"><span>⌕</span><input id="task-search" type="search" placeholder="Search your tasks..."></label><select id="category-filter" aria-label="Filter by category"><option value="all">All categories</option><option>Personal</option><option>Study</option><option>Work</option><option>Health</option><option>Other</option></select></div>
-            <div class="status-filters" aria-label="Filter tasks"><button class="filter-chip active" type="button" data-filter="all">All</button><button class="filter-chip" type="button" data-filter="pending">To do</button><button class="filter-chip" type="button" data-filter="completed">Done</button></div>
+            <div class="section-heading task-heading">
+              <div>
+                <p class="eyebrow">YOUR PLAN</p>
+                <h2 id="list-heading">All tasks <span id="visible-count">0</span></h2>
+              </div>
+              <button id="clear-all" class="text-button danger-text" type="button">Clear all</button>
+            </div>
+
+            <div class="task-toolbar">
+              <label class="search-box">
+                <span>⌕</span>
+                <input id="task-search" type="search" placeholder="Search your tasks...">
+              </label>
+
+              <select id="category-filter" aria-label="Filter by category">
+                <option value="all">All categories</option>
+                <option>Personal</option>
+                <option>Study</option>
+                <option>Work</option>
+                <option>Health</option>
+                <option>Other</option>
+              </select>
+            </div>
+
+            <div class="status-filters" aria-label="Filter tasks">
+              <button class="filter-chip active" type="button" data-filter="all">All</button>
+              <button class="filter-chip" type="button" data-filter="pending">To do</button>
+              <button class="filter-chip" type="button" data-filter="completed">Done</button>
+            </div>
+
             <div id="todo-list" class="todo-list" aria-live="polite"></div>
-            <div id="empty-state" class="empty-state"><div class="empty-art">✦</div><h3>A fresh space to begin</h3><p>Add your first task and make today yours.</p></div>
+
+            <div id="empty-state" class="empty-state">
+              <div class="empty-art">✦</div>
+              <h3>A fresh space to begin</h3>
+              <p>Add your first task and make today yours.</p>
+            </div>
+
             <p id="task-feedback" class="task-feedback" role="status" aria-live="polite"></p>
           </section>
         </div>
+
         <aside class="right-column">
           <section class="panel calendar-panel">
-            <div class="section-heading"><div><p class="eyebrow">STAY ON TRACK</p><h2>Calendar</h2></div><div class="calendar-arrows"><button id="calendar-prev" class="icon-button" type="button" aria-label="Previous month">‹</button><button id="calendar-next" class="icon-button" type="button" aria-label="Next month">›</button></div></div>
-            <div id="calendar-month" class="calendar-month"></div><div class="calendar-grid" id="calendar-grid" aria-label="Monthly calendar"></div>
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">STAY ON TRACK</p>
+                <h2>Calendar</h2>
+              </div>
+              <div class="calendar-arrows">
+                <button id="calendar-prev" class="icon-button" type="button" aria-label="Previous month">‹</button>
+                <button id="calendar-next" class="icon-button" type="button" aria-label="Next month">›</button>
+              </div>
+            </div>
+
+            <div id="calendar-month" class="calendar-month"></div>
+            <div class="calendar-grid" id="calendar-grid" aria-label="Monthly calendar"></div>
             <button id="clear-date-filter" class="text-button calendar-clear" type="button" hidden>Clear date filter</button>
           </section>
-          <section class="panel upcoming-panel"><div class="section-heading"><div><p class="eyebrow">COMING UP</p><h2>Next deadlines</h2></div><span class="upcoming-icon">◷</span></div><div id="upcoming-list" class="upcoming-list"><p class="muted-copy">No upcoming deadlines yet.</p></div></section>
 
-          <!-- TASKNEST 3.0 ACTIVITY HISTORY -->
+          <section class="panel upcoming-panel">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">COMING UP</p>
+                <h2>Next deadlines</h2>
+              </div>
+              <span class="upcoming-icon">◷</span>
+            </div>
+            <div id="upcoming-list" class="upcoming-list">
+              <p class="muted-copy">No upcoming deadlines yet.</p>
+            </div>
+          </section>
+
+          <!-- PROGRESS LEDGER: ACTIVITY HISTORY -->
           <section class="panel tn-activity-panel">
-            <div class="section-heading"><div><p class="eyebrow">YOUR JOURNEY</p><h2>Activity History</h2></div><span class="tn-panel-icon">↗</span></div>
-            <div id="tn-activity-list" class="tn-activity-list"><p class="muted-copy">Your recent activity will appear here.</p></div>
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">YOUR JOURNEY</p>
+                <h2>Activity History</h2>
+              </div>
+              <span class="tn-panel-icon">↗</span>
+            </div>
+            <div id="tn-activity-list" class="tn-activity-list">
+              <p class="muted-copy">Your recent activity will appear here.</p>
+            </div>
           </section>
 
-          <!-- TASKNEST 3.0 ACHIEVEMENTS -->
+          <!-- PROGRESS LEDGER: ACHIEVEMENTS -->
           <section class="panel tn-achievements-panel">
-            <div class="section-heading"><div><p class="eyebrow">CELEBRATE PROGRESS</p><h2>Achievements</h2></div><span class="tn-panel-icon">✦</span></div>
-            <div id="tn-achievements-list" class="tn-achievements-list"><p class="muted-copy">Your badges will appear as you make progress.</p></div>
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">CELEBRATE PROGRESS</p>
+                <h2>Achievements</h2>
+              </div>
+              <span class="tn-panel-icon">✦</span>
+            </div>
+            <div id="tn-achievements-list" class="tn-achievements-list">
+              <p class="muted-copy">Your badges will appear as you make progress.</p>
+            </div>
           </section>
-          <section class="quote-card"><span>✦ A NOTE TO SELF</span><p>Progress, not perfection. Every completed task is a little win.</p></section>
+
+          <section class="quote-card">
+            <span>✦ A NOTE TO SELF</span>
+            <p>Progress, not perfection. Every completed task is a little win.</p>
+          </section>
         </aside>
       </section>
-      <footer class="app-footer">Made for better days. <span>✦</span> TaskNest</footer>
+
+      <footer class="app-footer">Made for better days. <span>✦</span> Progress Ledger</footer>
     </main>
   </div>
 
   <!-- ACCOUNT CENTER -->
   <dialog id="account-dialog" class="account-dialog" aria-labelledby="account-dialog-title">
     <div class="account-dialog-card">
-      <header class="account-dialog-header"><div><p class="eyebrow">TASKNEST SETTINGS</p><h2 id="account-dialog-title">Account Center</h2></div><button id="account-close" class="icon-button" type="button" aria-label="Close account center">×</button></header>
-      <div class="account-profile-summary"><div class="profile-avatar" id="profile-avatar"><span id="profile-avatar-initial">T</span><img id="profile-avatar-image" alt="Your profile picture" hidden></div><div class="profile-summary-copy"><b id="profile-heading-name">Your profile</b><small id="profile-heading-email"></small></div></div>
-      <nav class="account-tabs" aria-label="Account settings sections"><button type="button" class="account-tab active" data-account-tab="profile">Profile</button><button type="button" class="account-tab" data-account-tab="security">Security</button><button type="button" class="account-tab" data-account-tab="preferences">Preferences</button></nav>
-      <section class="account-panel" id="account-panel-profile"><h3>Personal information</h3><form id="profile-form" class="account-form"><label for="profile-display-name">Display name</label><input id="profile-display-name" type="text" maxlength="40" placeholder="Enter a display name" required><label for="profile-email">Email address</label><input id="profile-email" type="email" readonly><button type="submit" class="primary-button">Save changes</button></form><div class="avatar-upload-section"><div><h3>Profile picture</h3><p>Your picture is stored privately in your account.</p></div><input id="profile-avatar-file" type="file" accept="image/png,image/jpeg,image/webp"><button id="upload-avatar-btn" type="button" class="secondary-button">Upload picture</button></div></section>
-      <section class="account-panel" id="account-panel-security" hidden><h3>Change password</h3><form id="password-form" class="account-form"><label for="new-password">New password</label><input id="new-password" type="password" minlength="8" autocomplete="new-password" placeholder="At least 8 characters" required><label for="confirm-password">Confirm new password</label><input id="confirm-password" type="password" minlength="8" autocomplete="new-password" placeholder="Repeat your new password" required><button type="submit" class="primary-button">Update password</button></form><div class="security-reset"><h3>Password recovery</h3><p>Send a password reset link to your account email.</p><button id="reset-password-btn" type="button" class="secondary-button">Send reset email</button></div></section>
-      <section class="account-panel" id="account-panel-preferences" hidden><h3>Appearance</h3><label for="account-theme">Theme</label><select id="account-theme"><option value="light">Light mode</option><option value="dark">Dark mode</option></select><div class="preference-row"><div><h3>Browser notifications</h3><p>Allow TaskNest to show reminders while the site is open.</p></div><button id="account-notifications-btn" type="button" class="secondary-button">Enable notifications</button></div></section>
+      <header class="account-dialog-header">
+        <div>
+          <p class="eyebrow">PROGRESS LEDGER SETTINGS</p>
+          <h2 id="account-dialog-title">Account Center</h2>
+        </div>
+        <button id="account-close" class="icon-button" type="button" aria-label="Close account center">×</button>
+      </header>
+
+      <div class="account-profile-summary">
+        <div class="profile-avatar" id="profile-avatar">
+          <span id="profile-avatar-initial">P</span>
+          <img id="profile-avatar-image" alt="Your profile picture" hidden>
+        </div>
+        <div class="profile-summary-copy">
+          <b id="profile-heading-name">Your profile</b>
+          <small id="profile-heading-email"></small>
+        </div>
+      </div>
+
+      <nav class="account-tabs" aria-label="Account settings sections">
+        <button type="button" class="account-tab active" data-account-tab="profile">Profile</button>
+        <button type="button" class="account-tab" data-account-tab="security">Security</button>
+        <button type="button" class="account-tab" data-account-tab="preferences">Preferences</button>
+      </nav>
+
+      <section class="account-panel" id="account-panel-profile">
+        <h3>Personal information</h3>
+        <form id="profile-form" class="account-form">
+          <label for="profile-display-name">Display name</label>
+          <input id="profile-display-name" type="text" maxlength="40" placeholder="Enter a display name" required>
+          <label for="profile-email">Email address</label>
+          <input id="profile-email" type="email" readonly>
+          <button type="submit" class="primary-button">Save changes</button>
+        </form>
+
+        <div class="avatar-upload-section">
+          <div>
+            <h3>Profile picture</h3>
+            <p>Your picture is stored privately in your account.</p>
+          </div>
+          <input id="profile-avatar-file" type="file" accept="image/png,image/jpeg,image/webp">
+          <button id="upload-avatar-btn" type="button" class="secondary-button">Upload picture</button>
+        </div>
+      </section>
+
+      <section class="account-panel" id="account-panel-security" hidden>
+        <h3>Change password</h3>
+        <form id="password-form" class="account-form">
+          <label for="new-password">New password</label>
+          <input id="new-password" type="password" minlength="8" autocomplete="new-password" placeholder="At least 8 characters" required>
+          <label for="confirm-password">Confirm new password</label>
+          <input id="confirm-password" type="password" minlength="8" autocomplete="new-password" placeholder="Repeat your new password" required>
+          <button type="submit" class="primary-button">Update password</button>
+        </form>
+
+        <div class="security-reset">
+          <h3>Password recovery</h3>
+          <p>Send a password reset link to your account email.</p>
+          <button id="reset-password-btn" type="button" class="secondary-button">Send reset email</button>
+        </div>
+      </section>
+
+      <section class="account-panel" id="account-panel-preferences" hidden>
+        <h3>Appearance</h3>
+        <label for="account-theme">Theme</label>
+        <select id="account-theme">
+          <option value="light">Light mode</option>
+          <option value="dark">Dark mode</option>
+        </select>
+
+        <div class="preference-row">
+          <div>
+            <h3>Browser notifications</h3>
+            <p>Allow Progress Ledger to show reminders while the site is open.</p>
+          </div>
+          <button id="account-notifications-btn" type="button" class="secondary-button">Enable notifications</button>
+        </div>
+      </section>
+
       <p id="account-feedback" class="account-feedback" role="status" aria-live="polite"></p>
     </div>
   </dialog>
